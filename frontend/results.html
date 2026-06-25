@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kariyer Sonuçları</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <div class="logo">kariyer<span>.ai</span></div>
+</nav>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Kaydediliyor...</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="container" id="mainContainer">
+
+  <!-- Sonuçlar yüklenmeden önce boş -->
+  <div id="errorState" style="display:none;" class="card" style="text-align:center;">
+    <h2>Sonuç bulunamadı</h2>
+    <p class="subtitle">Lütfen önce testi tamamlayın.</p>
+    <button class="btn btn-primary" onclick="window.location.href='test.html'">Teste Git →</button>
+  </div>
+
+  <div id="resultsContent" style="display:none;">
+
+    <!-- Başlık -->
+    <div class="card">
+      <h1>Kariyer Önerilerin</h1>
+      <p class="subtitle">Yapay zeka modelimiz OCEAN kişilik skorlarına göre sana en uygun alanları belirledi.</p>
+    </div>
+
+    <!-- OCEAN Skorları -->
+    <div class="card">
+      <h2>Kişilik Skorların</h2>
+      <div class="ocean-grid" id="oceanGrid"></div>
+    </div>
+
+    <!-- Önerilen Alanlar -->
+    <div class="card">
+      <h2>Önerilen Kariyer Alanları</h2>
+      <div id="resultsList"></div>
+
+      <!-- Seçim sorusu -->
+      <div class="section-divider">
+        <span>Kendini değerlendir</span>
+      </div>
+
+      <h2 style="margin-bottom:0.5rem;">Kendini hangisine daha yakın hissediyorsun?</h2>
+      <p class="subtitle" style="margin-bottom:1rem;">Yukarıdaki önerilerden birine tıklayarak seçimini yap. Bu seçim gelecek kullanıcılar için modeli iyileştirmemize yardımcı olur.</p>
+
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="window.location.href='test.html'">Tekrar Çöz</button>
+        <button class="btn btn-primary" id="saveBtn" onclick="saveSelection()" disabled>Seçimi Kaydet →</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="results.js"></script>
+</body>
+</html>

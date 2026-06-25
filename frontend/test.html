@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kariyer Testi</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Option buton stili — style.css'e eklemek istemezsen burada */
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 0.7rem;
+      background: var(--surface2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      font-family: 'Sora', sans-serif;
+      color: var(--text);
+    }
+    .option-btn:hover {
+      border-color: var(--accent);
+      background: rgba(108,127,255,0.07);
+    }
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: rgba(108,127,255,0.15);
+    }
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: var(--border);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--accent);
+      color: #fff;
+    }
+    .option-text {
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+    #loading-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 4rem 2rem;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">kariyer<span>.ai</span></div>
+</nav>
+
+<div class="container">
+
+  <!-- Soru Kartı -->
+  <div class="card" id="question-card">
+    <h1>Kişilik Testi</h1>
+    <p class="subtitle">Her soru için sana en yakın cevabı seç.</p>
+
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="question-number">Soru 1 / 30</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="question-text" id="question-text"></div>
+
+    <div id="options-container"></div>
+  </div>
+
+  <!-- Loading -->
+  <div class="card" id="loading-screen">
+    <div class="spinner"></div>
+    <div class="loading-text">Tahmin hesaplanıyor...</div>
+  </div>
+
+</div>
+
+<script src="test.js"></script>
+</body>
+</html>
